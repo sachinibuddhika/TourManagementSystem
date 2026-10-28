@@ -4,6 +4,7 @@ using Microsoft.Identity.Client;
 using System.Net.Sockets;
 using TourManagementSystem.Application;
 using TourManagementSystem.Application.Common;
+using TourManagementSystem.Application.DTOs;
 using TourManagementSystem.Domain;
 
 namespace TourManagementSystem.API
@@ -21,27 +22,32 @@ namespace TourManagementSystem.API
         }
 
         [HttpPost]
-        public async Task<ActionResult<User>> AddUser(User user)
+        public async Task<ActionResult<User>> AddUser(CreateUserDTO createUserDto)
         {
-            var savedUser= await _userService.AddUser(user);
+            var savedUser= await _userService.AddUser(createUserDto);
             return Ok(savedUser);
         }
 
         [HttpGet("{id:int}")]
-        public async Task<ActionResult<User>> GetUserById(int id)
+        public async Task<ActionResult<UserResponseDTO>> GetUserById(int id)
         {
-           var user=await _userService.GetUserById(id);
-            if (user == null)
+           var returnedUser=await _userService.GetUserById(id);
+            if (returnedUser == null)
             {
                 return NotFound();
             }
 
+            var user=new UserResponseDTO
+            {
+                Id = returnedUser.Id,
+                UserName = returnedUser.UserName
+            };
             return Ok(user);
 
         }
 
         [HttpGet]
-        public async Task<ActionResult<List<User>>> GetAllUsers()
+        public async Task<ActionResult<List<UserResponseDTO>>> GetAllUsers()
         {
             var users = await _userService.GetAllUsers();
             if (users == null)
@@ -49,14 +55,18 @@ namespace TourManagementSystem.API
                 return NotFound();
             }
 
-            return Ok(users);
+            return Ok(users.Select(user => new UserResponseDTO
+            {
+                Id = user.Id,
+                UserName = user.UserName
+            }).ToList());
 
         }
 
         [HttpPut("{id:int}")]
-        public async Task<ActionResult<User>> UpdateUserById(int id,User user)
+        public async Task<ActionResult<User>> UpdateUserById(int id,CreateUserDTO createdUserDto)
         {
-            var updatedUser = await _userService.UpdateUser(id,user);
+            var updatedUser = await _userService.UpdateUser(id, createdUserDto);
             if (updatedUser == null)
             {
                 return NotFound();

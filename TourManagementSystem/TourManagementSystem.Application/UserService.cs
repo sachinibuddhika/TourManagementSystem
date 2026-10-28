@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using TourManagementSystem.Application.Common;
 using TourManagementSystem.Application.Common.Interfaces;
+using TourManagementSystem.Application.DTOs;
 using TourManagementSystem.Domain;
 
 
@@ -31,14 +32,21 @@ namespace TourManagementSystem.Application
             return _userRepository.GetUserById(id);
         }
 
-        public async Task<User> AddUser(User user)
+        public async Task<User> AddUser(CreateUserDTO createUserDto)
         {
-            user.Password= _passwordHasher.HashingPassword(user.Password);
+            var user = new User
+            {
+                UserName= createUserDto.UserName,
+                Password = _passwordHasher.HashingPassword(createUserDto.Password)
+
+            };
+      
+
             await _userRepository.AddUser(user);
             return user;
         }
 
-        public async Task<User?> UpdateUser(int id, User user)
+        public async Task<UserResponseDTO?> UpdateUser(int id, CreateUserDTO createUserDTO)
         {
             var existingUser = await _userRepository.GetUserById(id);
 
@@ -46,11 +54,17 @@ namespace TourManagementSystem.Application
             {
                 return null;
             }
-            existingUser.UserName = user.UserName;
-            existingUser.Password = user.Password;
+            existingUser.UserName = createUserDTO.UserName;
+            existingUser.Password = _passwordHasher.HashingPassword(createUserDTO.Password);
 
             await _userRepository.UpdateUser(existingUser);
-            return existingUser;
+
+            var updatedUser = new UserResponseDTO {
+
+                Id = existingUser.Id,
+                UserName = existingUser.UserName
+            };
+            return updatedUser;
 
         }
 

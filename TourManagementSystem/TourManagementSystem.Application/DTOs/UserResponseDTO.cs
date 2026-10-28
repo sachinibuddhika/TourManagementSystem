@@ -2,12 +2,11 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace TourManagementSystem.Application
+namespace TourManagementSystem.Application.DTOs
 {
-    public class UserDTO
+    public class UserResponseDTO
     {
         public int Id { get; set; }
         public string UserName { get; set; } = string.Empty;
-        public string PasswordHash { get; set; } = string.Empty;
     }
 }
