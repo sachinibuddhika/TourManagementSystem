@@ -4,7 +4,8 @@ using System.Collections.Generic;
 using System.Text;
 using TourManagementSystem.Application.Common;
 using TourManagementSystem.Application.Common.Interfaces;
-using TourManagementSystem.Application.DTOs;
+using TourManagementSystem.Application.DTOs.UserDTO;
+using TourManagementSystem.Application.Interfaces;
 using TourManagementSystem.Domain;
 
 
@@ -24,7 +25,7 @@ namespace TourManagementSystem.Application
 
         public Task<List<User>> GetAllUsers()
         {
-            return  _userRepository.GetAllUsers();
+            return _userRepository.GetAllUsers();
         }
 
         public Task<User?> GetUserById(int id)

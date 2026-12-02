@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace TourManagementSystem.Application.DTOs
+namespace TourManagementSystem.Application.DTOs.UserDTO
 {
     public class CreateUserDTO
     {

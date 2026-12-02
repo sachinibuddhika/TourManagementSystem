@@ -1,15 +1,17 @@
-﻿using Microsoft.AspNetCore.Http.HttpResults;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Identity.Client;
 using System.Net.Sockets;
 using TourManagementSystem.Application;
 using TourManagementSystem.Application.Common;
-using TourManagementSystem.Application.DTOs;
+using TourManagementSystem.Application.DTOs.UserDTO;
 using TourManagementSystem.Domain;
 
 namespace TourManagementSystem.API
 {
     [ApiController]
+    [Authorize]
     [Route("api/users")]
     public class UserController:ControllerBase
     {

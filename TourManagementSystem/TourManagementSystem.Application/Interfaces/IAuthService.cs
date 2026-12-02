@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using TourManagementSystem.Application.DTOs.AuthDTO;
 
-namespace TourManagementSystem.Application
+namespace TourManagementSystem.Application.Interfaces
 {
     public interface IAuthService
     {
